@@ -1171,6 +1171,22 @@ body.cursor-click .cursor-ring {
   .blob-3 { width: 280px; height: 280px; }
   .blob-4 { width: 220px; height: 220px; }
 
+  /* Wyłączamy scroll reveal animacje - powodują zacinanie */
+  .reveal,
+  .reveal.active {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .reveal-stagger > *,
+  .reveal-stagger.active > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+  }
+
   .nav {
     padding: var(--space-md) var(--space-lg);
   }
