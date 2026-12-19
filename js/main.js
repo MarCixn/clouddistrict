@@ -544,6 +544,11 @@ function debounce(func, wait) {
 
 /* ---------- Interactive Blob Movement ---------- */
 (function initInteractiveBlobs() {
+  // Skip on mobile/touch devices - performance optimization
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768) {
+    return;
+  }
+
   const blobs = document.querySelectorAll('.blob');
   if (blobs.length === 0) return;
 
