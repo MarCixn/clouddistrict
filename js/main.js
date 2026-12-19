@@ -486,24 +486,25 @@ function initScrollReveal() {
 
   if (reveals.length === 0) return;
 
-  const revealOnScroll = () => {
-    const windowHeight = window.innerHeight;
-    const revealPoint = 100;
-
-    reveals.forEach(el => {
-      const elementTop = el.getBoundingClientRect().top;
-
-      if (elementTop < windowHeight - revealPoint) {
-        el.classList.add('active');
-      }
+  // Użyj IntersectionObserver - znacznie wydajniejsze niż scroll event
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target); // Przestań obserwować po aktywacji
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
     });
-  };
 
-  // Initial check
-  revealOnScroll();
-
-  // Scroll listener
-  window.addEventListener('scroll', revealOnScroll, { passive: true });
+    reveals.forEach(el => observer.observe(el));
+  } else {
+    // Fallback dla starych przeglądarek - dodaj wszystkie od razu
+    reveals.forEach(el => el.classList.add('active'));
+  }
 }
 
 /* ---------- Smooth Scroll ---------- */
@@ -544,8 +545,8 @@ function debounce(func, wait) {
 
 /* ---------- Interactive Blob Movement ---------- */
 (function initInteractiveBlobs() {
-  // Skip on mobile/touch devices - performance optimization
-  if ('ontouchstart' in window || navigator.maxTouchPoints > 0 || window.innerWidth < 768) {
+  // Skip na touch devices - bloby reagują tylko na mysz
+  if ('ontouchstart' in window || navigator.maxTouchPoints > 0) {
     return;
   }
 
