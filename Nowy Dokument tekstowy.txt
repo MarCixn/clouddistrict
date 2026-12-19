@@ -1,0 +1,16 @@
+co to ma być?
+strona do bookingu terminów w studio muzycznym na razie nie robimy backendu na razie prosta strona wizualna na github pages zrób prywatne repo.
+
+Styl ma być taki jak w tym linku:
+Kolorystyka fioletowo- czarna
+
+nazwa studio to clouddistrict zdjęcie logo jest w folderze
+
+https://vvaav.art/
+
+
+generalnie powinno być tak że jest jakiś kalendarz i dni do wyboru by się zapisać w dane dni a te co już były powinny być niedostępne i dodaj np. 5 że termin zarezerwowany. przykładowych
+
+strona treściowo ma być minimalistyczna nie rozpisywać się za dużo tylko komplet informacji krótko i na temat.
+
+Nie robić typowych stylów z szablonów AI tylko użyć bardziej rozbudowanych i nowoczesnych stylów. jeśli mają być emoji to weź svg z internetu oraz żadnych list punktowych.
